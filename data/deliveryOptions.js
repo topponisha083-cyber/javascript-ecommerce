@@ -26,10 +26,24 @@ export function getDeliveryOption(deliveryOptionId) {
     return deliveryOption || deliveryOptions[0];
 }
 
-export function calculateDeliveryDate(deliveryOption) {
-  const today = Dayjs();
-  const deliveryDate = today.add(deliveryOptions.deliveryDays, 'days');
+        function isWeekend(date) {
+              const dayOfWeek = date.format('dddd');
 
+              return dayOfWeek === 'Saturday' || dayOfWeek === 'Sunday';
+            }
+
+export function calculateDeliveryDate(deliveryOption) {
+  let remainingDays = deliveryOption.deliveryDays;
+  let deliveryDate = Dayjs();
+
+  while(remainingDays > 0) {
+    deliveryDate = deliveryDate.add(1, 'days');
+  
+
+  if (!isWeekend(deliveryDate)) {
+    remainingDays--;
+  }
+}
   const dayString = deliveryDate.format('dddd, MMMM D');
   return dayString;
 };
