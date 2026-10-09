@@ -34,8 +34,7 @@ describe('test suite: renderOrderSummary', () => {
        ).toEqual(2);
        expect(
        document.querySelector(`.js-product-quantity-${productId1}`).innerText
-       )
-       ('Quantity: 2');
+       ).toContain('Quantity: 2');
        expect(
        document.querySelector(`.js-product-quantity-${productId2}`).innerText
        ).toContain('Quantity: 1');
