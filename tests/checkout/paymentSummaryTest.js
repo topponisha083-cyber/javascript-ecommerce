@@ -1,5 +1,5 @@
 import { renderPaymentSummary } from "../../scripts/checkout/paymentSummary.js";
-import {loadFromStorage, cart, updateDeliveryOption, removeFromCart, updateQuantity } from "../../data/cart.js";
+import {cart} from "../../data/cart-class.js";
 
 
 describe('test suite: renderPaymentSummary', () => {
@@ -7,8 +7,7 @@ describe('test suite: renderPaymentSummary', () => {
   const productId2 = '15b6fc6f-327a-4ec4-896f-486349e85a3d';
   beforeEach(() => {
     
-     spyOn(localStorage, 'getItem').and.callFake(() => {
-          return JSON.stringify([{
+    cart.cartItems = [{
       productId:productId1 ,
       quantity: 2,
       deliveryOptionId: '1'
@@ -16,14 +15,12 @@ describe('test suite: renderPaymentSummary', () => {
       productId: productId2 ,
       quantity: 1,
       deliveryOptionId: '2'
-    }]);
-  });
+    }];
 
     document.querySelector('.js-test-container').innerHTML = `
     <div class="js-payment-summary"></div>
     `;
 
-    loadFromStorage();
   });
 
   afterEach(() => {
@@ -43,7 +40,7 @@ describe('test suite: renderPaymentSummary', () => {
     renderPaymentSummary();
 
     let cartQuantity = 0;
-    cart.forEach((cartItem) => {
+    cart.cartItems.forEach((cartItem) => {
       cartQuantity += cartItem.quantity;
     });
 
@@ -85,7 +82,7 @@ describe('test suite: renderPaymentSummary', () => {
   });
 
   it ('update the shipping price when delivery ontion changes', () => {
-    updateDeliveryOption(productId1 , '3');
+    cart.updateDeliveryOption(productId1 , '3');
     renderPaymentSummary();
 
     expect(
@@ -94,7 +91,7 @@ describe('test suite: renderPaymentSummary', () => {
   });
 
   it ('updates shipping and toral price when we change the delivery option', () => {
-    updateDeliveryOption(productId1 , '3')
+    cart.updateDeliveryOption(productId1 , '3')
     renderPaymentSummary();
 
     expect(
@@ -107,7 +104,7 @@ describe('test suite: renderPaymentSummary', () => {
   });
 
   it ('updates the payment summary when a produt is removed', () => {
-    removeFromCart(productId1);
+    cart.removeFromCart(productId1);
     renderPaymentSummary();
 
     expect(
@@ -116,7 +113,7 @@ describe('test suite: renderPaymentSummary', () => {
   });
 
   it ('updates the payment summary when quaintity changes' , () => {
-    updateQuantity(productId2 , '2');
+    cart.updateQuantity(productId2 , '2');
     renderPaymentSummary();
 
     expect(
@@ -125,7 +122,7 @@ describe('test suite: renderPaymentSummary', () => {
   });
 
   it ('displays $0 when cart is empty', () => {
-    cart.length = 0;
+    cart.cartItems = [];
     renderPaymentSummary();
 
   expect(
