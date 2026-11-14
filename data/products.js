@@ -69,7 +69,7 @@ export function getProduct(productId) {
   extraInfoHTML() {
     return `
     <a href="${this.instructionsLink}" target="_blank">Instructions </a>
-    <a href="${this.warrantyLink} target="_blank">Warranty</a>
+    <a href="${this.warrantyLink}" target="_blank">Warranty</a>
     `
   }
 
@@ -110,20 +110,40 @@ object3.method();
 
 export let products = [];
 
+products = [
+  {
+    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
+    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+    rating: { stars: 4.5, count: 87 },
+    priceCents: 1090
+  },
+  {
+    id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+    image: "images/products/intermediate-composite-basketball.jpg",
+    name: "Intermediate Size Basketball",
+    rating: { stars: 4, count: 127 },
+    priceCents: 2095
+  }
+].map((productDetails) => new Product(productDetails));
+
 export function loadProducts(fun) {
  const xhr = new XMLHttpRequest();
 
  xhr.addEventListener('load', () => {
-  products = JSON.parse(xhr.response).map((productDetails) => {
+  const response = JSON.parse(xhr.response);
+
+  products = response.map((productDetails) => {
   if (productDetails.type === 'clothing') {
     return new Clothing(productDetails);
-  } else if (productDetails.type === 'appliance') {
+  } else if (productDetails.name.includes('Toaster') ||
+           productDetails.name.includes('Kettle') ||
+           productDetails.name.includes('Coffeemaker') ||
+           productDetails.name.includes('Blender')) {
     return new Appliance(productDetails);
   }
   return new Product(productDetails);
 });
-
-console.log('load products');
 
 fun();
  });

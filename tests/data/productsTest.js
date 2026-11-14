@@ -157,7 +157,7 @@ it(' displays instructions and warrantyLink in the extraInfoHTML', () => {
   expect(appliance.extraInfoHTML()).toContain(`<a href="images/appliance-instructions.png" target="_blank">`);
   expect(appliance.extraInfoHTML()).toContain('Instructions');
 
-  expect(appliance.extraInfoHTML()).toContain(`<a href="images/appliance-warranty.png target="_blank">`);
+  expect(appliance.extraInfoHTML()).toContain(`<a href="images/appliance-warranty.png" target="_blank">`);
   expect(appliance.extraInfoHTML()).toContain('Warranty');
 });
  
