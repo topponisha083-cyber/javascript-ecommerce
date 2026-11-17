@@ -9,13 +9,22 @@ import { loadCart } from '../data/cart.js';
 
 
 async function loadPage() {
-  await loadProductsFetch();
+    try {
+      /*throw 'error 1';*/
+        await loadProductsFetch();
 
- const value =  await new Promise((reslove) => {
-    loadCart(() => {
-      reslove();
+  const value =  await new Promise((reslove, reject) => {
+    /*throw 'error2';*/
+      loadCart(() => {
+        // reject('error3');
+        reslove('value3');
+      });
     });
-  });
+
+  } catch (error) {
+    console.log('Unexpected error. Please try again later.');
+  }
+
 
   renderCheckoutHeader();
   renderOrderSummary();
