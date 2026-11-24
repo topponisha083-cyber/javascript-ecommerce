@@ -1,3 +1,4 @@
+
 import { cart } from "../../data/cart-class.js";
 import { getProduct } from "../../data/products.js";
 import {getDeliveryOption} from '../../data/deliveryOptions.js'
@@ -92,6 +93,7 @@ export function renderPaymentSummary() {
       console.log('Unexpected error. Try again later.');
     }
     
+      cart.resetCart();
       window.location.href = 'orders.html';
    });
 }
