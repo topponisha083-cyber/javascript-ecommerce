@@ -91,7 +91,7 @@ async function loadPage() {
 
         document.querySelectorAll('.js-buy-again').forEach((button) => {
           button.addEventListener('click', () => {
-            cart.addToCart(button.dataset.productId);
+            cart.addToCart(button.dataset.productId, 1);
             
 
             document.querySelector('.js-cart-quantity').innerHTML =

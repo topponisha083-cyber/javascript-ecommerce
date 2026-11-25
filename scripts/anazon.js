@@ -101,7 +101,11 @@ function renderProductsGrid() {
     .forEach((button) => {
       button.addEventListener('click', () => {
         const productId = button.dataset.productId;
-        cart.addToCart(productId);
+        const productContainer = button.closest('.product-container');
+        const quantitySelect = productContainer.querySelector('select');
+        const quantity = Number(quantitySelect.value);
+        
+        cart.addToCart(productId, quantity);
         updateCartQuantity();
       });
     });
