@@ -15,7 +15,7 @@ export function getOrder(orderId) {
   let matchingOrder;
 
   orders.forEach((order) => {
-    if(order.id === orderId){
+    if(order && order.id === orderId){
       matchingOrder = order;
     }
   });
